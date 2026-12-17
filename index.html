@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>打工人摸鱼模拟器 · Office Survivor: Paid to Chill</title>
+  <meta name="description" content="打工人摸鱼模拟器 Office Survivor: Paid to Chill —— 一款像素风办公室生存模拟游戏。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐟</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <!-- ================= HUD ================= -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="pill" id="pill-happy">
+          <span class="p-ico">😊</span>
+          <div class="p-body">
+            <div class="p-top"><span class="p-name">快乐值</span><span class="p-val" id="val-happy">60</span></div>
+            <div class="bar"><i id="bar-happy" class="fill-happy"></i></div>
+          </div>
+        </div>
+        <div class="pill" id="pill-prod">
+          <span class="p-ico">💻</span>
+          <div class="p-body">
+            <div class="p-top"><span class="p-name">工作进度</span><span class="p-val" id="val-prod">0%</span></div>
+            <div class="bar"><i id="bar-prod" class="fill-prod"></i></div>
+          </div>
+        </div>
+        <div class="pill" id="pill-susp">
+          <span class="p-ico">👀</span>
+          <div class="p-body">
+            <div class="p-top"><span class="p-name">老板怀疑度</span><span class="p-val" id="val-susp">0</span></div>
+            <div class="bar"><i id="bar-susp" class="fill-susp"></i></div>
+          </div>
+        </div>
+        <div class="pill pill-mini" id="pill-money">
+          <span class="p-ico">💰</span>
+          <div class="p-body"><div class="p-top"><span class="p-name">钱包</span><span class="p-val" id="val-money">¥100</span></div></div>
+        </div>
+        <div class="pill pill-time">
+          <span class="p-ico">🕘</span><span id="val-time">09:00</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-phone" class="rbtn" title="手机 (M)"><span>📱</span><em>M</em></button>
+        <button id="btn-pause" class="rbtn" title="暂停 (ESC)"><span>⏸</span></button>
+        <button id="btn-sound" class="rbtn" title="音乐 / 音效"><span>🔊</span></button>
+      </div>
+    </div>
+
+    <!-- 左上角：当前时间段 -->
+    <div id="phase-chip" class="hidden"><span id="phase-emoji">🌤️</span><span id="phase-name">开机缓冲期</span><span id="phase-tip"></span></div>
+
+    <!-- FREE TIME 横幅 -->
+    <div id="boss-banner" class="hidden">🎉 FREE TIME — 老板不在公司！摸鱼快乐 +50%</div>
+
+    <!-- 左下角区域 -->
+    <div id="zone-chip" class="hidden">📍 工位区</div>
+
+    <!-- 底部互动提示 -->
+    <button id="prompt" class="hidden"><span class="key">E</span><span id="prompt-text">互动</span></button>
+
+    <!-- 摸鱼读条 -->
+    <div id="slack-status" class="hidden"><span id="slack-text">摸鱼中…</span><i id="slack-bar"></i></div>
+
+    <!-- 老板突袭：不弹窗，只在老板头顶闪「！」+ 屏幕边缘泛红；玩家需按住空格假装工作 -->
+    <div id="alert-flash"></div>
+    <div id="alert-hud" class="hidden">
+      <div class="ah-head"><span class="ah-emoji">⚠️</span><span id="alert-title">老板正在盯着你！</span></div>
+      <div class="ah-sub">按住 <span class="key">空格</span> 假装工作 · 松开即失效</div>
+      <div class="ah-row"><span class="ah-label">老板耐心</span><div class="ah-bar"><i id="alert-bar"></i></div></div>
+      <div class="ah-row"><span class="ah-label">假装进度</span><div class="ah-bar ah-bar-pretend"><i id="alert-pretend-bar"></i></div></div>
+      <div class="ah-state" id="alert-pretend">按住空格开始假装工作</div>
+    </div>
+
+    <div id="toasts"></div>
+
+    <!-- ================= 主菜单 ================= -->
+    <div id="menu-layer">
+      <div class="menu-gradient"></div>
+      <div class="menu-inner">
+        <div class="menu-badge">HKU MSMK 7025 · Group Assignment 1</div>
+        <h1 class="menu-title">打工人<span>摸鱼模拟器</span></h1>
+        <div class="menu-subtitle">OFFICE SURVIVOR: PAID TO CHILL</div>
+        <p class="menu-tagline">Welcome to your first day at work.<br>Work smart. Slack smarter. Survive until 6 PM.</p>
+        <div class="menu-btns">
+          <button class="mbtn primary" id="btn-start">
+            <span class="mb-ico">▶</span>
+            <span class="mb-txt"><b>START WORK</b><i>开始上班</i></span>
+          </button>
+          <button class="mbtn" id="btn-howto">
+            <span class="mb-ico">📖</span>
+            <span class="mb-txt"><b>HOW TO PLAY</b><i>游戏说明</i></span>
+          </button>
+          <button class="mbtn" id="btn-achv">
+            <span class="mb-ico">🏆</span>
+            <span class="mb-txt"><b>ACHIEVEMENTS</b><i>成就图鉴</i></span>
+          </button>
+          <button class="mbtn" id="btn-endings">
+            <span class="mb-ico">🎬</span>
+            <span class="mb-txt"><b>ENDING COLLECTION</b><i>结局收集</i></span>
+          </button>
+          <button class="mbtn" id="btn-settings">
+            <span class="mb-ico">⚙️</span>
+            <span class="mb-txt"><b>SETTINGS</b><i>音效设置</i></span>
+          </button>
+        </div>
+        <div class="menu-foot">
+          <span id="menu-progress">🏆 0/11 · 🎬 0/9</span>
+          <span>WASD 移动 · E 互动 · M 手机 · 预警时按住 SPACE 假装工作</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 通用弹窗 ================= -->
+<div id="modal-root" class="modal-root">
+  <div class="modal-backdrop"></div>
+  <div class="modal-window" id="modal-window" role="dialog" aria-modal="true"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
