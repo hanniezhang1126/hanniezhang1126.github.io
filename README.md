@@ -7,7 +7,7 @@
 
 - **本地运行**：直接双击打开 `index.html` 即可（无需构建、无需服务器、无第三方依赖）。
 - **部署到 GitHub Pages**：
-  1. 把本目录（`index.html`、`css/`、`js/`）推到 GitHub 仓库根目录（或 `docs/` 目录）。
+  1. 把本目录的全部文件（`index.html`、`style.css`、`data.js`、`audio.js`、`render.js`、`game.js`）上传到 GitHub 仓库根目录。
   2. 仓库 **Settings → Pages** → Source 选择 `Deploy from a branch` → 选择 `main` 与 `/ (root)`（或 `/docs`）。
   3. 保存后等待一两分钟，即可通过 `https://<用户名>.github.io/<仓库名>/` 访问。
 
@@ -68,13 +68,11 @@
 ```
 office-survivor/
 ├── index.html          # 页面结构：Canvas 舞台、HUD、弹窗容器、主菜单
-├── css/
-│   └── style.css       # 奶油色 + 浅蓝 + 薄荷绿 / 复古像素 OS 风格
-├── js/
-│   ├── data.js         # 静态配置：地图、站点、行动、道具、AI 结果、面试题、结局、成就
-│   ├── audio.js        # Web Audio 8-bit 音效与背景音乐（程序化合成）
-│   ├── render.js       # Canvas 像素风场景、角色、老板头顶标记与气泡
-│   └── game.js         # 状态机、老板巡逻与突袭、行动结算、事件、结算与成绩卡片
+├── style.css           # 奶油色 + 浅蓝 + 薄荷绿 / 复古像素 OS 风格
+├── data.js             # 静态配置：地图、站点、行动、道具、AI 结果、面试题、结局、成就
+├── audio.js            # Web Audio 8-bit 音效与背景音乐（程序化合成）
+├── render.js           # Canvas 像素风场景、角色、老板头顶标记与气泡
+├── game.js             # 状态机、老板巡逻与突袭、行动结算、事件、结算与成绩卡片
 └── README.md
 ```
 
